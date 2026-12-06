@@ -87,18 +87,16 @@ const cards = sheets
     <img class="portrait" src="${s.folder}/portrait.png" alt="" width="64" height="64">
     <div>
       <h2>${escape(s.name)}${s.role ? ` <span class="role">${escape(s.role)}</span>` : ''}</h2>
-      <p class="sub">${s.teams} teams · ${escape(s.date)}</p>
+      <p class="sub">${s.teams} teams</p>
     </div>
   </div>
   <div class="best">
-    <p class="label">Best team</p>
     <div class="row">
       <ul class="team" aria-label="${escape(s.best.map((m) => `${m.who} ${m.cons}`).join(', '))}">${s.best
         .map((m) => `<li class="pt ${m.rarity}" title="${escape(`${m.who} ${m.cons}`)}"><img src="${m.src}" alt="" width="44" height="44"><b>${m.cons}</b></li>`)
         .join('')}</ul>
       <p class="dps"><b>${s.dps}</b> DPS<span>${s.pulls} pulls</span></p>
     </div>
-    ${s.start ? `<p class="from">From <b>${s.start.dps}</b> DPS with the ${s.start.pulls === '1' ? 'free team (1 pull)' : `best ${s.start.pulls}-pull team`}</p>` : ''}
   </div>
   <div class="links"><a class="btn primary" href="${s.folder}/team-dps.html">Team DPS</a>${
     s.hasPulls ? `<a class="btn" href="${s.folder}/pull-priority.html">Pull priority</a>` : ''
@@ -126,8 +124,11 @@ a{color:inherit}
 .brand{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:16px;white-space:nowrap;font-weight:500}
 .brand b{font-weight:750}
 .logo{width:24px;height:24px}
-.theme{margin-left:auto;font:inherit;font-size:16px;line-height:1;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;width:44px;height:40px;cursor:pointer}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+.x{margin-left:auto;font-size:14px;font-weight:600;color:var(--text-2);text-decoration:none;padding:8px 4px}
+.x:hover{color:var(--text)}
+.x:focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:6px}
+.theme{font:inherit;font-size:16px;line-height:1;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;width:44px;height:40px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:6px 20px 56px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:720;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--text-2);max-width:62ch;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:26px}
@@ -166,11 +167,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
 <body>
 <header class="top"><div class="top-in">
 <a class="brand" href="./"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9.5L19 7v14.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="8" y="14" width="2.2" height="4.5" rx=".6" fill="var(--s1)"/><rect x="11" y="11.5" width="2.2" height="7" rx=".6" fill="var(--s1)"/><rect x="14" y="9" width="2.2" height="9.5" rx=".6" fill="var(--s2)"/></svg><span>The<b>Sheet</b>Man</span></a>
+<a class="x" href="https://x.com/TheSheitMan" rel="me noopener" target="_blank">@TheSheitMan</a>
 <button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
 </div></header>
 <main>
-<h1>Team DPS and pull priority, one character at a time</h1>
-<p class="lead">Every team a character can run in a role (DPS or support), ranked by damage and by how many pulls it costs, and which constellations and signature weapons are worth pulling first.</p>
 <section class="grid" aria-label="Sheets">
 ${cards}
 </section>
@@ -183,7 +183,7 @@ ${cards}
 </ul>
 </section>
 </main>
-<footer>TheSheetMan</footer>
+<footer>TheSheetMan · <a href="https://x.com/TheSheitMan" rel="noopener" target="_blank">@TheSheitMan</a> on X</footer>
 <script>(function(){
 var root=document.documentElement,key='sheetmanTheme';
 function get(){try{return localStorage.getItem(key)}catch(e){return null}}

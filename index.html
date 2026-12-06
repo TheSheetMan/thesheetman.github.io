@@ -17,8 +17,11 @@ a{color:inherit}
 .brand{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:16px;white-space:nowrap;font-weight:500}
 .brand b{font-weight:750}
 .logo{width:24px;height:24px}
-.theme{margin-left:auto;font:inherit;font-size:16px;line-height:1;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;width:44px;height:40px;cursor:pointer}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+.x{margin-left:auto;font-size:14px;font-weight:600;color:var(--text-2);text-decoration:none;padding:8px 4px}
+.x:hover{color:var(--text)}
+.x:focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:6px}
+.theme{font:inherit;font-size:16px;line-height:1;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;width:44px;height:40px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:6px 20px 56px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:720;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--text-2);max-width:62ch;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:26px}
@@ -57,27 +60,24 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
 <body>
 <header class="top"><div class="top-in">
 <a class="brand" href="./"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9.5L19 7v14.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="8" y="14" width="2.2" height="4.5" rx=".6" fill="var(--s1)"/><rect x="11" y="11.5" width="2.2" height="7" rx=".6" fill="var(--s1)"/><rect x="14" y="9" width="2.2" height="9.5" rx=".6" fill="var(--s2)"/></svg><span>The<b>Sheet</b>Man</span></a>
+<a class="x" href="https://x.com/TheSheitMan" rel="me noopener" target="_blank">@TheSheitMan</a>
 <button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
 </div></header>
 <main>
-<h1>Team DPS and pull priority, one character at a time</h1>
-<p class="lead">Every team a character can run in a role (DPS or support), ranked by damage and by how many pulls it costs, and which constellations and signature weapons are worth pulling first.</p>
 <section class="grid" aria-label="Sheets">
 <article class="card">
   <div class="head">
     <img class="portrait" src="anastasya/portrait.png" alt="" width="64" height="64">
     <div>
       <h2>Anastasya <span class="role">DPS</span></h2>
-      <p class="sub">27 teams · 6 Dec 2026</p>
+      <p class="sub">37 teams</p>
     </div>
   </div>
   <div class="best">
-    <p class="label">Best team</p>
     <div class="row">
       <ul class="team" aria-label="Anastasya C2, Yae Miko C1, Odette C2, Danica C0"><li class="pt r5" title="Anastasya C2"><img src="anastasya/best-1.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Yae Miko C1"><img src="anastasya/best-2.png" alt="" width="44" height="44"><b>C1</b></li><li class="pt r5" title="Odette C2"><img src="anastasya/best-3.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Danica C0"><img src="anastasya/best-4.png" alt="" width="44" height="44"><b>C0</b></li></ul>
       <p class="dps"><b>555,056</b> DPS<span>8 pulls</span></p>
     </div>
-    <p class="from">From <b>164,750</b> DPS with the free team (1 pull)</p>
   </div>
   <div class="links"><a class="btn primary" href="anastasya/team-dps.html">Team DPS</a><a class="btn" href="anastasya/pull-priority.html">Pull priority</a></div>
 </article>
@@ -86,16 +86,14 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
     <img class="portrait" src="anastasya-support/portrait.png" alt="" width="64" height="64">
     <div>
       <h2>Anastasya <span class="role">Support</span></h2>
-      <p class="sub">21 teams · 6 Dec 2026</p>
+      <p class="sub">30 teams</p>
     </div>
   </div>
   <div class="best">
-    <p class="label">Best team</p>
     <div class="row">
       <ul class="team" aria-label="Odette C2, Traveler (Cryo) C6, Anastasya C2, Danica C0"><li class="pt r5" title="Odette C2"><img src="anastasya-support/best-1.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Traveler (Cryo) C6"><img src="anastasya-support/best-2.png" alt="" width="44" height="44"><b>C6</b></li><li class="pt r5" title="Anastasya C2"><img src="anastasya-support/best-3.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Danica C0"><img src="anastasya-support/best-4.png" alt="" width="44" height="44"><b>C0</b></li></ul>
       <p class="dps"><b>484,608</b> DPS<span>7 pulls</span></p>
     </div>
-    <p class="from">From <b>147,165</b> DPS with the free team (1 pull)</p>
   </div>
   <div class="links"><a class="btn primary" href="anastasya-support/team-dps.html">Team DPS</a><a class="btn" href="anastasya-support/pull-priority.html">Pull priority</a></div>
 </article>
@@ -109,7 +107,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
 </ul>
 </section>
 </main>
-<footer>TheSheetMan</footer>
+<footer>TheSheetMan · <a href="https://x.com/TheSheitMan" rel="noopener" target="_blank">@TheSheitMan</a> on X</footer>
 <script>(function(){
 var root=document.documentElement,key='sheetmanTheme';
 function get(){try{return localStorage.getItem(key)}catch(e){return null}}
