@@ -6,8 +6,8 @@
 <meta name="description" content="Genshin Impact team DPS and pull priority sheets, one character at a time.">
 <title>TheSheetMan</title>
 <style>
-:root{color-scheme:dark;--plane:#0b0c0f;--surface:#14161a;--raised:#1c1f25;--hover:#242832;--line:rgba(232,236,242,.08);--line-strong:rgba(232,236,242,.16);--text:#e9ecf1;--text-2:rgba(233,236,241,.64);--text-3:rgba(233,236,241,.42);--s1:#338ced;--s2:#e76624}
-:root[data-theme=light]{color-scheme:light;--plane:#f4f5f7;--surface:#fff;--raised:#f0f2f5;--hover:#e7eaef;--line:rgba(12,16,24,.08);--line-strong:rgba(12,16,24,.16);--text:#151821;--text-2:#5a606c;--text-3:#8a909b;--s1:#257de0;--s2:#f47230}
+:root{color-scheme:dark;--plane:#0b0c0f;--surface:#14161a;--raised:#1c1f25;--hover:#242832;--line:rgba(232,236,242,.08);--line-strong:rgba(232,236,242,.16);--text:#e9ecf1;--text-2:rgba(233,236,241,.64);--text-3:rgba(233,236,241,.42);--s1:#338ced;--s2:#e76624;--on-s1:#fff;--r5:linear-gradient(160deg,#6b4a2f,#b98142);--r4:linear-gradient(160deg,#463a6b,#8d70c0);--r0:linear-gradient(160deg,#30343c,#4a505b)}
+:root[data-theme=light]{color-scheme:light;--plane:#f4f5f7;--surface:#fff;--raised:#f0f2f5;--hover:#e7eaef;--line:rgba(12,16,24,.08);--line-strong:rgba(12,16,24,.16);--text:#151821;--text-2:#5a606c;--text-3:#8a909b;--s1:#257de0;--s2:#f47230;--on-s1:#fff;--r5:linear-gradient(160deg,#a36d3c,#d9a35c);--r4:linear-gradient(160deg,#6c5aa3,#a98ad8);--r0:linear-gradient(160deg,#8a909b,#b4bac4)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--plane)}
 body{margin:0;color:var(--text);background:var(--plane);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -21,24 +21,37 @@ a{color:inherit}
 main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:720;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--text-2);max-width:62ch;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:26px}
-.card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.portrait{width:96px;height:96px;border-radius:14px;background:linear-gradient(160deg,#6b4a2f,#b98142);flex:none}
-h2{font-size:20px;margin:0;font-weight:700}
-.sub{color:var(--text-3);font-size:13px;margin:2px 0 0}
-.best{margin:10px 0 0;font-size:14px;color:var(--text-2)}
-.best b{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;margin-right:2px}
-.best span{display:block;font-size:13px}
-.team{margin:6px 0 0;font-size:13px;color:var(--text-2)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--raised);border:1px solid var(--line-strong);text-decoration:none;font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.head{display:flex;gap:14px;align-items:center}
+.portrait{width:64px;height:64px;border-radius:16px;background:var(--r5);flex:none}
+h2{font-size:22px;line-height:1.15;margin:0;font-weight:720;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.role{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--on-s1);background:var(--s1);border-radius:999px;padding:2px 9px}
+.sub{color:var(--text-3);font-size:13px;margin:3px 0 0}
+.best{background:var(--raised);border-radius:14px;padding:12px 14px}
+.label{margin:0 0 8px;font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.team{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.pt{position:relative;width:44px;height:44px;border-radius:12px;background:var(--r0)}
+.pt.r5{background:var(--r5)}.pt.r4{background:var(--r4)}
+.pt img{display:block;width:100%;height:100%;border-radius:12px}
+.pt b{position:absolute;right:-4px;bottom:-4px;font-size:10px;line-height:1;font-weight:750;padding:3px 4px;border-radius:6px;background:var(--surface);color:var(--text);border:1px solid var(--line-strong)}
+.dps{margin:0;text-align:right;color:var(--text-2);font-size:13px;line-height:1.2}
+.dps b{font-size:26px;font-weight:760;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dps span{display:block;margin-top:3px}
+.from{margin:10px 0 0;font-size:13px;color:var(--text-2)}
+.from b{color:var(--text);font-variant-numeric:tabular-nums}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;background:var(--raised);border:1px solid var(--line-strong);text-decoration:none;font-weight:650;font-size:14px}
 .btn:hover{background:var(--hover)}
+.btn.primary{background:var(--s1);border-color:var(--s1);color:var(--on-s1)}
+.btn.primary:hover{filter:brightness(1.08)}
 .btn:focus-visible,.theme:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .how{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--text-2);font-size:13.5px}
 .how h2{font-size:15px;color:var(--text);margin-bottom:6px}
 .how ul{margin:0;padding-left:18px}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);font-size:12.5px}
-@media(max-width:420px){.card{flex-direction:column}.portrait{width:72px;height:72px}}
+@media(max-width:420px){.card{padding:16px}.pt{width:40px;height:40px}.dps{text-align:left}.dps b{font-size:22px}.dps span{display:inline;margin-left:8px}}
 </style>
 </head>
 <body>
@@ -48,23 +61,31 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
 </div></header>
 <main>
 <h1>Team DPS and pull priority, one character at a time</h1>
-<p class="lead">Every team a character can run, ranked by damage and by how many pulls it costs, and which constellations and signature weapons are worth pulling first.</p>
+<p class="lead">Every team a character can run in a role (DPS or support), ranked by damage and by how many pulls it costs, and which constellations and signature weapons are worth pulling first.</p>
 <section class="grid" aria-label="Sheets">
 <article class="card">
-  <img class="portrait" src="anastasya/portrait.png" alt="" width="96" height="96">
-  <div class="body">
-    <h2>Anastasya</h2>
-    <p class="sub">23 teams · 6 Dec 2026</p>
-    <p class="best"><b>388,594</b> DPS <span>best team, 6 pulls</span></p>
-    <p class="team">Anastasya C0 · Yae Miko C1 · Odette C2 · Danica C0</p>
-    <div class="links"><a class="btn" href="anastasya/team-dps.html">Team DPS</a><a class="btn" href="anastasya/pull-priority.html">Pull priority</a></div>
+  <div class="head">
+    <img class="portrait" src="anastasya/portrait.png" alt="" width="64" height="64">
+    <div>
+      <h2>Anastasya <span class="role">DPS</span></h2>
+      <p class="sub">26 teams · 6 Dec 2026</p>
+    </div>
   </div>
+  <div class="best">
+    <p class="label">Best team</p>
+    <div class="row">
+      <ul class="team" aria-label="Anastasya C2, Yae Miko C1, Odette C2, Danica C0"><li class="pt r5" title="Anastasya C2"><img src="anastasya/best-1.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Yae Miko C1"><img src="anastasya/best-2.png" alt="" width="44" height="44"><b>C1</b></li><li class="pt r5" title="Odette C2"><img src="anastasya/best-3.png" alt="" width="44" height="44"><b>C2</b></li><li class="pt r5" title="Danica C0"><img src="anastasya/best-4.png" alt="" width="44" height="44"><b>C0</b></li></ul>
+      <p class="dps"><b>555,056</b> DPS<span>8 pulls</span></p>
+    </div>
+    <p class="from">From <b>164,750</b> DPS with the free team (1 pull)</p>
+  </div>
+  <div class="links"><a class="btn primary" href="anastasya/team-dps.html">Team DPS</a><a class="btn" href="anastasya/pull-priority.html">Pull priority</a></div>
 </article>
 </section>
 <section class="how">
 <h2>How the numbers are made</h2>
 <ul>
-<li>Every team is measured on the same account: the same artifacts for everyone, a bit above KQM standards, and 4★ weapons at R5.</li>
+<li>Every team is measured on the same account: artifacts at KQM Standards roll values, the same pieces for everyone, and 4★ weapons at R5.</li>
 <li>Talents 10/10/10, and each team plays the rotation shown on its sheet.</li>
 <li>Pulls: each limited 5★ copy (C0 = 1) and each signature weapon refinement.</li>
 </ul>
