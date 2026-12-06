@@ -131,7 +131,9 @@ a{color:inherit}
 main{max-width:1120px;margin:0 auto;padding:6px 20px 56px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:720;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--text-2);max-width:62ch;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:26px}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--raised);border:1px solid var(--line);color:var(--text-2);font-size:13.5px;max-width:80ch}
+.note b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:18px}
 .card{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
 .head{display:flex;gap:14px;align-items:center}
 .portrait{width:64px;height:64px;border-radius:16px;background:var(--r5);flex:none}
@@ -171,6 +173,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 32px;color:var(--text-3);fo
 <button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
 </div></header>
 <main>
+<p class="note"><b>Heads up:</b> not every simulation uses the best possible rotation, weapons or artifacts for its team. The numbers are meant to give you an idea of how teams and pulls compare, not to be exact ceilings.</p>
 <section class="grid" aria-label="Sheets">
 ${cards}
 </section>
