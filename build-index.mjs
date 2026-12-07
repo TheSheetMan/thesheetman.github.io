@@ -62,7 +62,10 @@ function readSheet(folder) {
   const pullFile = join(root, folder, 'pull-priority.html')
   const hasPulls = existsSync(pullFile)
   if (hasPulls) addHomeLink(pullFile)
-  return { folder, name, role, teams, date, dps, pulls, best, start, hasPulls, time: Date.parse(date) || 0 }
+  const takeFile = join(root, folder, 'takeaways.html')
+  const hasTakeaways = existsSync(takeFile)
+  if (hasTakeaways) addHomeLink(takeFile)
+  return { folder, name, role, teams, date, dps, pulls, best, start, hasPulls, hasTakeaways, time: Date.parse(date) || 0 }
 }
 
 const sheets = readdirSync(root)
@@ -100,7 +103,7 @@ const cards = sheets
   </div>
   <div class="links"><a class="btn primary" href="${s.folder}/team-dps.html">Team DPS</a>${
     s.hasPulls ? `<a class="btn" href="${s.folder}/pull-priority.html">Pull priority</a>` : ''
-  }</div>
+  }${s.hasTakeaways ? `<a class="btn" href="${s.folder}/takeaways.html">Takeaways</a>` : ''}</div>
 </article>`,
   )
   .join('\n')
@@ -154,6 +157,7 @@ h2{font-size:22px;line-height:1.15;margin:0;font-weight:720;letter-spacing:-.01e
 .from{margin:10px 0 0;font-size:13px;color:var(--text-2)}
 .from b{color:var(--text);font-variant-numeric:tabular-nums}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:auto}
+.links .primary:nth-last-child(3){grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;background:var(--raised);border:1px solid var(--line-strong);text-decoration:none;font-weight:650;font-size:14px}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--s1);border-color:var(--s1);color:var(--on-s1)}
