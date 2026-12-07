@@ -157,6 +157,7 @@ h2{font-size:22px;line-height:1.15;margin:0;font-weight:720;letter-spacing:-.01e
 .from{margin:10px 0 0;font-size:13px;color:var(--text-2)}
 .from b{color:var(--text);font-variant-numeric:tabular-nums}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:auto}
+.links:has(>.primary:nth-last-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .links .primary:nth-last-child(3){grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;background:var(--raised);border:1px solid var(--line-strong);text-decoration:none;font-weight:650;font-size:14px}
 .btn:hover{background:var(--hover)}
